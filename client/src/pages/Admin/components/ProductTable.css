@@ -1,0 +1,56 @@
+.table-title {
+  margin-top: 50px;
+  margin-bottom: 20px;
+  color: #1f7a43;
+}
+
+.plants-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.plants-table th {
+  background: #1f7a43;
+  color: white;
+  padding: 15px;
+}
+
+.plants-table td {
+  padding: 15px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
+
+.plants-table tr:hover {
+  background: #f4f8f4;
+}
+
+.edit-btn,
+.delete-btn {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 0 5px;
+  color: white;
+}
+
+.edit-btn {
+  background: #f39c12;
+}
+
+.edit-btn:hover {
+  background: #d68910;
+}
+
+.delete-btn {
+  background: #e74c3c;
+}
+
+.delete-btn:hover {
+  background: #c0392b;
+}

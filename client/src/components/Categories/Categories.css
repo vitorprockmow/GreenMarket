@@ -1,0 +1,37 @@
+.categories{
+    padding:80px 8%;
+    background:white;
+    text-align:center;
+}
+
+.categories h2{
+    font-size:40px;
+    color:#1d6d39;
+    margin-bottom:50px;
+}
+
+.categories-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:30px;
+}
+
+.category-card{
+    background:#f5f8f5;
+    padding:45px;
+    border-radius:18px;
+    cursor:pointer;
+    transition:.3s;
+    font-size:60px;
+}
+
+.category-card h3{
+    margin-top:20px;
+    font-size:22px;
+    color:#1d6d39;
+}
+
+.category-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 40px rgba(0,0,0,.12);
+}
