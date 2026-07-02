@@ -1,27 +1,63 @@
 import "./StatsCards.css";
 
-function StatsCards() {
+function StatsCards({ plants }) {
+  const totalPlantas = plants.length;
+
+  const totalVisualizacoes = plants.reduce(
+    (total, planta) => total + planta.views,
+    0
+  );
+
+  const totalEstoque = plants.reduce(
+    (total, planta) => total + planta.stock,
+    0
+  );
+
+  const valorTotal = plants.reduce(
+    (total, planta) => total + planta.price * planta.stock,
+    0
+  );
+
+  const cards = [
+    {
+      icon: "🌱",
+      titulo: "Plantas",
+      valor: totalPlantas,
+    },
+    {
+      icon: "📦",
+      titulo: "Estoque",
+      valor: totalEstoque,
+    },
+    {
+      icon: "👀",
+      titulo: "Visualizações",
+      valor: totalVisualizacoes,
+    },
+    {
+      icon: "💰",
+      titulo: "Valor em Estoque",
+      valor: `R$ ${valorTotal.toLocaleString("pt-BR", {
+        minimumFractionDigits: 2,
+      })}`,
+    },
+  ];
+
   return (
-    <div className="cards">
-      <div className="card">
-        <h3>🌱 Plantas</h3>
-        <p>12</p>
-      </div>
+    <div className="stats-grid">
+      {cards.map((card) => (
+        <div className="stat-card" key={card.titulo}>
+          <div className="stat-icon">
+            {card.icon}
+          </div>
 
-      <div className="card">
-        <h3>👀 Visualizações</h3>
-        <p>348</p>
-      </div>
+          <div className="stat-info">
+            <span>{card.titulo}</span>
 
-      <div className="card">
-        <h3>📦 Pedidos</h3>
-        <p>25</p>
-      </div>
-
-      <div className="card">
-        <h3>💰 Vendas</h3>
-        <p>R$ 3.280</p>
-      </div>
+            <h2>{card.valor}</h2>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

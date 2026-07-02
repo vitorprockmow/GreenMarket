@@ -1,0 +1,12 @@
+.chart-card {
+  background: white;
+  margin: 35px 0;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.08);
+}
+
+.chart-card h2 {
+  color: #2e7d32;
+  margin-bottom: 20px;
+}

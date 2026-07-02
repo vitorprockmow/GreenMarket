@@ -1,0 +1,81 @@
+.admin-header {
+  background: linear-gradient(135deg,#2e7d32,#43a047);
+  color: white;
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 35px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  box-shadow: 0 15px 35px rgba(0,0,0,.15);
+}
+
+.admin-header h1{
+  margin:0;
+  font-size:34px;
+}
+
+.admin-header p{
+  margin-top:12px;
+  opacity:.95;
+  line-height:1.6;
+}
+
+.header-user{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.notification{
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  background:rgba(255,255,255,.15);
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  font-size:26px;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.notification:hover{
+  transform:scale(1.1);
+}
+
+.user-avatar{
+  width:65px;
+  height:65px;
+  border-radius:50%;
+
+  background:white;
+
+  color:#2e7d32;
+
+  font-weight:bold;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  font-size:28px;
+}
+
+@media(max-width:900px){
+
+.admin-header{
+
+flex-direction:column;
+gap:20px;
+text-align:center;
+
+}
+
+}

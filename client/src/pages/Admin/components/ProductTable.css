@@ -1,56 +1,189 @@
 .table-title {
-  margin-top: 50px;
-  margin-bottom: 20px;
+  margin-top: 40px;
+  margin-bottom: 25px;
   color: #1f7a43;
+  font-size: 30px;
+  font-weight: 700;
 }
 
 .plants-table {
   width: 100%;
   border-collapse: collapse;
-  background: white;
-  border-radius: 15px;
+  background: #fff;
+  border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.plants-table thead tr {
+  background: linear-gradient(90deg, #1f7a43, #2e8b57);
 }
 
 .plants-table th {
-  background: #1f7a43;
   color: white;
-  padding: 15px;
+  padding: 18px;
+  font-size: 15px;
+  font-weight: 600;
 }
 
 .plants-table td {
-  padding: 15px;
+  padding: 18px;
   text-align: center;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid #f0f0f0;
+  transition: 0.25s;
 }
 
-.plants-table tr:hover {
-  background: #f4f8f4;
+.plants-table tbody tr:hover {
+  background: #f7fcf8;
 }
 
-.edit-btn,
-.delete-btn {
-  border: none;
-  padding: 8px 12px;
-  border-radius: 8px;
-  cursor: pointer;
-  margin: 0 5px;
+/* FOTO */
+
+.plant-image {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 3px solid #d9ead9;
+  transition: .3s;
+}
+
+.plant-image:hover {
+  transform: scale(1.08);
+}
+
+/* NOME */
+
+.plant-name {
+  font-weight: 600;
+  color: #1f7a43;
+}
+
+/* PREÇO */
+
+.price {
+  color: #2e7d32;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+/* ESTOQUE */
+
+.stock {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* BADGES */
+
+.category-badge {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: bold;
   color: white;
 }
 
-.edit-btn {
+.badge-suculentas {
+  background: #27ae60;
+}
+
+.badge-ornamentais {
+  background: #2980b9;
+}
+
+.badge-trepadeiras {
+  background: #8e44ad;
+}
+
+/* STATUS */
+
+.status {
+  padding: 8px 14px;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.status-high {
+  background: #d4edda;
+  color: #1e7e34;
+}
+
+.status-medium {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status-low {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* BOTÕES */
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.edit-button,
+.delete-button {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: .25s;
+  font-size: 18px;
+}
+
+.edit-button {
   background: #f39c12;
+  color: white;
 }
 
-.edit-btn:hover {
+.edit-button:hover {
   background: #d68910;
+  transform: translateY(-2px);
 }
 
-.delete-btn {
+.delete-button {
   background: #e74c3c;
+  color: white;
 }
 
-.delete-btn:hover {
+.delete-button:hover {
   background: #c0392b;
+  transform: translateY(-2px);
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 1100px) {
+  .plants-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 700px) {
+  .table-title {
+    font-size: 24px;
+  }
+
+  .plant-image {
+    width: 55px;
+    height: 55px;
+  }
+
+  .edit-button,
+  .delete-button {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
 }

@@ -1,71 +1,45 @@
-import { useState } from "react";
-import "./ProductForm.css";
-
-function ProductForm({ addPlant }) {
-  const [form, setForm] = useState({
-    name: "",
-    category: "",
-    price: "",
-    stock: "",
-    description: "",
-  });
-
+function ProductForm({
+  mostrarFormulario,
+  setMostrarFormulario,
+  novaPlanta,
+  setNovaPlanta,
+  adicionarPlanta,
+  editando,
+  salvarEdicao,
+}) {
   function handleChange(e) {
-    const { name, value } = e.target;
-
-    setForm((oldForm) => ({
-      ...oldForm,
-      [name]: value,
-    }));
-  }
-
-  function handleSubmit(e) {
-    e.preventDefault();
-
-    if (
-      !form.name ||
-      !form.category ||
-      !form.price ||
-      !form.stock
-    ) {
-      alert("Preencha todos os campos!");
-      return;
-    }
-
-    addPlant({
-      name: form.name,
-      category: form.category,
-      price: Number(form.price),
-      stock: Number(form.stock),
-      description: form.description,
-    });
-
-    setForm({
-      name: "",
-      category: "",
-      price: "",
-      stock: "",
-      description: "",
+    setNovaPlanta({
+      ...novaPlanta,
+      [e.target.name]: e.target.value,
     });
   }
+
+  function handleImage(e) {
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    const imageUrl = URL.createObjectURL(file);
+
+    setNovaPlanta({
+      ...novaPlanta,
+      image: imageUrl,
+    });
+  }
+
+  if (!mostrarFormulario) return null;
 
   return (
-    <form className="product-form" onSubmit={handleSubmit}>
-      <h2>Nova Planta</h2>
+    <div className="form-card">
+      <h2>
+        {editando ? "Editar Planta" : "Nova Planta"}
+      </h2>
 
       <input
         type="text"
         name="name"
         placeholder="Nome da planta"
-        value={form.name}
-        onChange={handleChange}
-      />
-
-      <input
-        type="text"
-        name="category"
-        placeholder="Categoria"
-        value={form.category}
+        value={novaPlanta.name}
         onChange={handleChange}
       />
 
@@ -73,7 +47,7 @@ function ProductForm({ addPlant }) {
         type="number"
         name="price"
         placeholder="Preço"
-        value={form.price}
+        value={novaPlanta.price}
         onChange={handleChange}
       />
 
@@ -81,21 +55,60 @@ function ProductForm({ addPlant }) {
         type="number"
         name="stock"
         placeholder="Estoque"
-        value={form.stock}
+        value={novaPlanta.stock}
+        onChange={handleChange}
+      />
+
+      <input
+        type="text"
+        name="category"
+        placeholder="Categoria"
+        value={novaPlanta.category}
         onChange={handleChange}
       />
 
       <textarea
         name="description"
         placeholder="Descrição"
-        value={form.description}
+        value={novaPlanta.description}
         onChange={handleChange}
       />
 
-      <button type="submit">
-        Salvar Planta
-      </button>
-    </form>
+      <label className="image-label">
+        Imagem da Planta
+      </label>
+
+      <input
+        type="file"
+        accept="image/*"
+        onChange={handleImage}
+      />
+
+      {novaPlanta.image && (
+        <div className="image-preview">
+          <img
+            src={novaPlanta.image}
+            alt="Prévia da planta"
+          />
+        </div>
+      )}
+
+      <div className="form-buttons">
+        <button
+          className="save-button"
+          onClick={editando ? salvarEdicao : adicionarPlanta}
+        >
+          {editando ? "Salvar Alterações" : "Salvar Planta"}
+        </button>
+
+        <button
+          className="cancel-button"
+          onClick={() => setMostrarFormulario(false)}
+        >
+          Cancelar
+        </button>
+      </div>
+    </div>
   );
 }
 
